@@ -168,7 +168,7 @@ const I={
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k].split('|').map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg>`;
 // t: r = una scelta, m = più scelte, x = testo, a = testo lungo, f = file. o = obbligatoria. c = inquadratura x,y,larghezza,altezza
 const S=[
- {h:'Entra nella nostra squadra',n:'Bastano tre minuti. Non offriamo alloggio.<span class="paga">Barista e cameriere/a: CCNL Pubblici Esercizi, da 1.580,09 a 1.692,69 € lordi al mese a tempo pieno, per 14 mensilità.</span>',q:[],c:0},
+ {h:'Entra nella nostra squadra',n:'Bastano tre minuti. Non offriamo alloggio.<span class="paga">Barista e cameriere/a: CCNL Pubblici Esercizi, da 1.580,09 a 1.692,69 € lordi al mese a tempo pieno, per 14 mensilità. Altri ruoli: paga indicativa simile, che sale o scende con il livello.</span>',q:[],c:0},
  {h:'Che lavoro vuoi fare?',n:'Anche più di uno',c:[0,-75,480,215],q:[{k:'ruoli',t:'m',o:1,g:'due',v:['Barista','Barman','Cameriere/a di sala','Commis di sala','Hostess/Steward','Direttore/Direttrice di sala','Cuoco/a','Aiuto cuoco','Pizzaiolo/a','Cassa','Lavapiatti','Pulizie','Eventi e gruppi'],i:['barista','cocktail','vassoio','posate','agenda','papillon','toque','padella','pizza','cassa','bolle','scopa','calici']}]},
  {h:'Quanta esperienza hai?',n:'Nel lavoro che hai scelto',c:[60,-100,520,240],q:[{k:'forte',t:'r',o:1,l:'In quale lavoro hai più esperienza?',g:'due',v:[],se:()=>F.querySelectorAll('[name=ruoli]:checked').length>1},{k:'esperienza',t:'r',o:1,v:['Nessuna','Meno di 1 anno','Da 1 a 3 anni','Più di 3 anni'],tazze:1}]},
  {h:'Hai un diploma alberghiero?',n:'O una qualifica del settore',c:[-190,-100,440,210],q:[{k:'diploma',t:'r',o:1,g:'tre',v:['Sì','No','Lo sto prendendo'],alta:1}]},
