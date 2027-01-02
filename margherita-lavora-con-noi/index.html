@@ -8,6 +8,12 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Lavora con noi | Gran Caffè Margherita">
 <meta property="og:description" content="Entra nella nostra squadra, sulla Passeggiata di Viareggio. Bastano tre minuti.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spennanzo-pixel.github.io/margherita-lavora-con-noi/">
+<meta property="og:image" content="https://spennanzo-pixel.github.io/margherita-lavora-con-noi/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="caratteri.css">
 <style>
 :root{--carta:#fcefdc;--campo:#fff9ef;--ink:#3f1a0c;--oro:#b08a3a;--pieno:#3f1a0c;--supieno:#fcefdc;--errore:#a3200d;--molla:cubic-bezier(.2,1.5,.4,1);--curva:cubic-bezier(.6,0,.15,1)}
@@ -38,7 +44,12 @@ h2 b{display:inline-block;font-weight:800}
 fieldset{border:0;margin:14px 0 0;padding:0}
 legend,.et{display:block;padding:0;margin:0 0 7px;font-weight:700}
 .ops{display:grid;gap:8px}
-.due{grid-template-columns:repeat(2,minmax(0,1fr))}.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+.due{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7em,calc(50% - 4px))),1fr))}.tre{grid-template-columns:repeat(3,minmax(0,1fr))}.quattro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quattro .op>span{justify-content:center;padding:6px 2px}
+.op>span>span{overflow-wrap:break-word}
+@media(max-width:359px){.due .op>span{padding:6px 8px}.due .op svg{display:none}}
+#titolo,#titolo b{overflow-wrap:anywhere;max-width:100%}
+.attesa{margin:10px 0 0;text-align:center}
 .op{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
 .op>span{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;height:100%;padding:6px 13px;border:1px solid var(--oro);border-radius:5px;background:var(--campo);overflow:hidden;line-height:1.1;transition:transform .35s var(--molla),color .25s,background-color .9s,border-color .4s}
@@ -119,15 +130,17 @@ summary{cursor:pointer;min-height:30px;font-weight:700}
 <form id="foglio" novalidate>
 <svg id="filo" viewBox="0 0 600 42" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="pagine"></div>
-<div class="trappola" aria-hidden="true"><label>Sito web <input name="sito" tabindex="-1" autocomplete="off"></label></div>
+<div class="trappola" aria-hidden="true"><input name="hp_k" tabindex="-1" autocomplete="off"></div>
 <p class="err" id="errinvio" role="alert" hidden></p>
+<p class="attesa" id="attesa" role="status" hidden></p>
 <div class="giu" id="giu"><button type="button" id="indietro" aria-label="Indietro">←</button><button type="submit" id="avanti">Comincia</button></div>
 </form>
 </main>
 <canvas id="luci" aria-hidden="true"></canvas>
 <script>
 {
-const ARRIVO='https://script.google.com/macros/s/AKfycbzW-RDJ9F1buD0NL0QdB2zC_YR3kFrLEV03a6UGdjNhawp2fAAwk3CNmgdrsiTavGB1/exec',ID=Date.now().toString(36)+Math.random().toString(36).slice(2);
+const ARRIVO='https://script.google.com/macros/s/AKfycbzW-RDJ9F1buD0NL0QdB2zC_YR3kFrLEV03a6UGdjNhawp2fAAwk3CNmgdrsiTavGB1/exec',SALVA='lavora-margherita';
+let ID=Date.now().toString(36)+Math.random().toString(36).slice(2),inviata=false;
 const MAIL='margheritaviareggio1@gmail.com',$=i=>document.getElementById(i),F=$('foglio'),B=document.body,FERMO=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- domande ---------- */
 const I={
@@ -139,6 +152,10 @@ const I={
  toque:'M7 20h10v-6a4 4 0 0 0 1-7.6A4.6 4.6 0 0 0 9.6 5 4 4 0 0 0 7 14z|M7 17h10',
  padella:'M3 13a6 6 0 1 0 12 0 6 6 0 1 0-12 0|M14.6 11L22 7|M7 13a2 2 0 0 1 2-2',
  bolle:'M4 14a6 6 0 1 0 12 0 6 6 0 1 0-12 0|M7 14a3 3 0 1 0 6 0 3 3 0 1 0-6 0|M16 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0|M19.5 11a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+ cocktail:'M4 4h16l-8 8z|M12 12v8|M8 20h8|M15 8l3.500-5.500',
+ pizza:'M12 21L3.500 6.500c5-3.500 12-3.500 17 0z|M5.200 9.500c4-2.500 9.600-2.500 13.600 0|M10 12.500a1.200 1.200 0 1 0 2.400 0 1.200 1.200 0 1 0-2.400 0',
+ torta:'M4 20h16v-7H4z|M4 16.500h16|M12 13V9|M11 7.500a1 1 0 1 0 2 0c0-1-1-3-1-3s-1 2-1 3',
+ cassa:'M3 20h18v-6H3z|M6 14l1.500-6h9L18 14|M9 8V4h6v4|M10 17h4',
  scopa:'M15 2l-3 9|M7 11h9l2 10H4z|M8.500 16v5|M13 16v5',
  calici:'M4.500 3h6l-1 6a2 2 0 0 1-4 0z|M7.500 11v9|M5 20h5|M13.500 3h6l-1 6a2 2 0 0 1-4 0z|M16.500 11v9|M14 20h5',
  fulmine:'M13 2L5 14h6l-1 8 8-12h-6z',
@@ -155,11 +172,11 @@ const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k].split('|').map(
 // t: r = una scelta, m = più scelte, x = testo, a = testo lungo, f = file. o = obbligatoria. c = inquadratura x,y,larghezza,altezza
 const S=[
  {h:'Entra nella nostra squadra',n:'Bastano tre minuti. Non offriamo alloggio.',q:[],c:0},
- {h:'Che lavoro vuoi fare?',n:'Anche più di uno',c:[0,-75,480,215],q:[{k:'ruoli',t:'m',o:1,g:'due',v:['Barista','Cameriere/a di sala','Commis di sala','Hostess/Steward','Direttore/Direttrice di sala','Cuoco/a','Aiuto cuoco','Lavapiatti','Pulizie','Eventi e gruppi'],i:['barista','vassoio','posate','agenda','papillon','toque','padella','bolle','scopa','calici']}]},
- {h:'Quanta esperienza hai?',n:'Nel lavoro che hai scelto',c:[60,-100,520,240],q:[{k:'esperienza',t:'r',o:1,v:['Nessuna','Meno di 1 anno','Da 1 a 3 anni','Più di 3 anni'],tazze:1}]},
+ {h:'Che lavoro vuoi fare?',n:'Anche più di uno',c:[0,-75,480,215],q:[{k:'ruoli',t:'m',o:1,g:'due',v:['Barista','Barman','Cameriere/a di sala','Commis di sala','Hostess/Steward','Direttore/Direttrice di sala','Cuoco/a','Aiuto cuoco','Pizzaiolo/a','Pasticcere/a','Cassa','Lavapiatti','Pulizie','Eventi e gruppi'],i:['barista','cocktail','vassoio','posate','agenda','papillon','toque','padella','pizza','torta','cassa','bolle','scopa','calici']}]},
+ {h:'Quanta esperienza hai?',n:'Nel lavoro che hai scelto',c:[60,-100,520,240],q:[{k:'forte',t:'r',o:1,l:'In quale lavoro hai più esperienza?',g:'due',v:[],se:()=>F.querySelectorAll('[name=ruoli]:checked').length>1},{k:'esperienza',t:'r',o:1,v:['Nessuna','Meno di 1 anno','Da 1 a 3 anni','Più di 3 anni'],tazze:1}]},
  {h:'Hai un diploma alberghiero?',n:'O una qualifica del settore',c:[-190,-100,440,210],q:[{k:'diploma',t:'r',o:1,g:'tre',v:['Sì','No','Lo sto prendendo'],alta:1}]},
  {h:'Dove hai lavorato?',n:'Scegli dai menù. Se è il tuo primo lavoro, vai avanti.',c:[-370,-110,430,230],q:[{k:'locali',t:'l'}]},
- {h:'In quali giorni sei disponibile al lavoro?',c:[200,-120,460,240],q:[{k:'giorni',t:'r',o:1,v:['Tutta la settimana','Solo sabato e domenica','Vanno bene entrambi']}]},
+ {h:'In quali giorni sei disponibile al lavoro?',c:[200,-120,460,240],q:[{k:'giorni',t:'r',o:1,v:['Tutta la settimana','Solo sabato e domenica','Solo alcuni giorni']},{k:'quali',t:'m',o:1,l:'Quali giorni?',g:'quattro',v:['Lun','Mar','Mer','Gio','Ven','Sab','Dom'],se:()=>!!F.querySelector('[name=giorni][value="Solo alcuni giorni"]:checked')}]},
  {h:'In quali orari ci sei?',n:'Tocca tutti gli orari possibili',c:0,q:[{k:'fasce',t:'m',o:1,g:'tre',v:['Mattina','Pomeriggio','Sera'],i:['alba','sole','luna'],alta:1}]},
  {h:'Festivi ed estate',c:[430,-35,560,280],q:[{k:'festivi',t:'r',o:1,l:'Lavori nei festivi?',g:'tre',v:['Sì','Solo alcuni','No']},{k:'estate',t:'r',o:1,l:'Ci sei per la stagione estiva?',g:'tre',v:['Sì, tutta','Solo in parte','No']}]},
  {h:'Quando puoi iniziare?',c:[290,-215,360,230],q:[{k:'inizio',t:'r',o:1,g:'due',v:['Subito','Entro 2 settimane','Entro un mese','Più avanti']}]},
@@ -167,9 +184,9 @@ const S=[
  {h:'Come parli italiano?',c:[-290,-215,360,230],q:[{k:'italiano',t:'r',o:1,v:['Molto bene','Bene, servo un cliente senza aiuto','Così così','Poco']}]},
  {h:'Quali altre lingue parli?',n:'Se nessuna, vai avanti.',c:[0,-265,420,200],q:[{k:'lingue',t:'m',g:'due',v:['Inglese','Tedesco','Francese','Spagnolo','Russo','Altra lingua'],s:['Hello','Guten Tag','Bonjour','Buenos días','Здравствуйте','Olá, Salut…'],alta:1}]},
  {h:'Il tuo punto di forza?',n:'Scegline al massimo due',c:[-290,-390,330,250],q:[{k:'forza',t:'m',o:1,max:2,g:'due',v:['Velocità','Sorriso con i clienti','Precisione','Saper vendere','Gioco di squadra','Calma sotto pressione'],i:['fulmine','sorriso','mira','cartellino','squadra','onda']}]},
- {h:'Come ti contattiamo?',c:[290,-400,330,250],q:[{k:'nome',t:'x',o:1,l:'Nome e cognome',ac:'name'},{k:'telefono',t:'x',o:1,l:'Cellulare',ac:'tel',tipo:'tel'},{k:'email',t:'x',l:'Email (facoltativa)',ac:'email',tipo:'email'}]},
+ {h:'Come ti contattiamo?',c:[290,-400,330,250],q:[{k:'nome',t:'x',o:1,l:'Nome e cognome',ac:'name'},{k:'telefono',t:'x',o:1,l:'Cellulare',ac:'tel',tipo:'tel'},{k:'email',t:'x',l:'Email (facoltativa)',ac:'email',tipo:'email'},{k:'maggiorenne',t:'r',o:1,l:'Hai almeno 18 anni?',g:'due',v:['Sì','No']}]},
  {h:'Hai un curriculum?',n:'Se non ce l\'hai, invia lo stesso.',c:0,q:[{k:'cv',t:'f'}],
-  p:'I dati li usa Zuma s.r.l. (Gran Caffè Margherita, Viareggio), titolare del trattamento, solo per valutare la candidatura e contattarti. Li vede chi si occupa della selezione, passano dai servizi Google (foglio, archivio e posta) e vengono riassunti con un assistente AI; la scelta la fa sempre una persona. La pagina è ospitata da GitHub. Li conserviamo al massimo 12 mesi. Non scrivere dati sulla salute o altre informazioni delicate. Per leggerli, correggerli o farli cancellare scrivi a '+MAIL+'. Puoi anche rivolgerti al Garante per la protezione dei dati personali.'},
+  p:'I dati li usa Zuma s.r.l. (Gran Caffè Margherita, Viareggio), titolare del trattamento, solo per valutare la candidatura e contattarti. Li vede chi si occupa della selezione, passano dai servizi Google (foglio, archivio e posta) e vengono riassunti con un assistente AI; la scelta la fa sempre una persona. La pagina è ospitata da GitHub. Li conserviamo al massimo 12 mesi. Finché non invii, le risposte restano per due ore solo sul tuo telefono, per non perderle se la pagina si ricarica. Non scrivere dati sulla salute o altre informazioni delicate. Per leggerli, correggerli o farli cancellare scrivi a '+MAIL+'. Puoi anche rivolgerti al Garante per la protezione dei dati personali.'},
  {h:'La tua candidatura è arrivata',n:'Le leggiamo tutte e contattiamo noi i profili adatti ai ruoli aperti.',q:[],c:0}
 ];
 const FINE=S.length-1,TUTTE=S.flatMap(s=>s.q);
@@ -187,7 +204,7 @@ const domanda=q=>{
  const e='<p class="err" role="alert" hidden></p>';
  if(q.t=='r'||q.t=='m')return `<fieldset id="q-${q.k}">${q.l?`<legend>${q.l}</legend>`:''}<div class="ops ${q.g||''}">${q.v.map((v,i)=>`<label class="op${q.alta?' alta':''}" style="--i:${i+2}"><input type="${q.t=='r'?'radio':'checkbox'}" name="${q.k}" value="${v}"><span>${q.i?ico(q.i[i]):''}${q.s?`<span class="saluto">${q.s[i]}</span>`:''}<span>${v.replace('/','/<wbr>')}</span>${q.tazze?`<em aria-hidden="true">${tazza.repeat(i)}</em>`:''}</span></label>`).join('')}</div>${q.k=='lingue'?`<div id="altre" hidden>${lista('altra','Scegli la lingua',[...LINGUE,'Non è in elenco: la scrivo'])}<input class="campo" id="scritta" type="text" maxlength="60" autocomplete="off" aria-label="Scrivi la lingua" placeholder="Scrivi la lingua" hidden><div class="tolte" id="tolte"></div></div>`:''}${e}</fieldset>`;
  if(q.t=='l')return `<div id="q-locali">${lavoro(0)}${lavoro(1)}<button type="button" class="piu" id="piu">Aggiungi un altro lavoro</button>${e}</div>`;
- if(q.t=='f')return `<fieldset id="q-cv"><label class="busta" id="busta"><input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx,image/*"><svg viewBox="0 0 86 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path fill="var(--campo)" d="M5 34h76v42H5z"/><path class="l" d="M5 34l38 24 38-24"/><g class="f"><path fill="var(--carta)" d="M19 14h48v42H19z"/><path d="M27 25h20M27 33h32M27 41h26"/></g><path fill="var(--campo)" d="M5 34l38 25 38-25v42H5z"/></svg><span id="nomecv">Tocca per allegarlo: PDF, Word o foto, fino a 8 MB</span></label>${e}</fieldset>`;
+ if(q.t=='f')return `<fieldset id="q-cv"><label class="busta" id="busta"><input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx,image/*"><svg viewBox="0 0 86 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path fill="var(--campo)" d="M5 34h76v42H5z"/><path class="l" d="M5 34l38 24 38-24"/><g class="f"><path fill="var(--carta)" d="M19 14h48v42H19z"/><path d="M27 25h20M27 33h32M27 41h26"/></g><path fill="var(--campo)" d="M5 34l38 25 38-25v42H5z"/></svg><span id="nomecv">Tocca per allegarlo: PDF, Word o foto, fino a 8 MB</span></label><div class="tolte" id="tolgo"></div>${e}</fieldset>`;
  const a=`class="campo" id="${q.k}" name="${q.k}"`;
  return `<fieldset id="q-${q.k}"><label class="et" for="${q.k}">${q.l}</label>${q.t=='a'?`<textarea ${a} maxlength="600"></textarea>`:`<input ${a} type="${q.tipo||'text'}" autocomplete="${q.ac}" maxlength="120">`}${e}</fieldset>`;
 };
@@ -200,23 +217,36 @@ let altre=[];
 const lingue=()=>[...F.querySelectorAll('[name=lingue]:checked')].flatMap(e=>e.value=='Altra lingua'?[...altre,...($('scritta').hidden||!$('scritta').value.trim()?[]:[$('scritta').value.trim()])]:[e.value]);
 const lavori=()=>[0,1].filter(n=>!$('lav'+n).hidden).map(n=>{const v=[0,1,2,3].map(i=>$(`l${n}${i}`).value).filter(Boolean).join(', '),m=$(`l${n}4`).value.trim();return v&&m?`${v} (${m})`:v||m}).filter(Boolean).join(' / ');
 const val=q=>q.k=='lingue'?lingue():q.t=='l'?lavori():q.t=='m'?[...F.querySelectorAll(`[name=${q.k}]:checked`)].map(e=>e.value):q.t=='r'?(F.querySelector(`[name=${q.k}]:checked`)||{}).value||'':q.t=='f'?F.elements.cv.files[0]||null:F.elements[q.k].value.trim();
+const attive=s=>s.q.filter(q=>!q.se||q.se());
+const mostra=()=>TUTTE.filter(q=>q.se).forEach(q=>$('q-'+q.k).hidden=!q.se());
+const aggiornaForte=()=>{const box=$('q-forte').querySelector('.ops'),ora=(F.querySelector('[name=forte]:checked')||{}).value;box.innerHTML=[...F.querySelectorAll('[name=ruoli]:checked')].map((e,i)=>`<label class="op" style="--i:${i+2}"><input type="radio" name="forte" value="${e.value}"><span><span>${e.value.replace('/','/<wbr>')}</span></span></label>`).join('');const v=[...box.querySelectorAll('input')].find(x=>x.value==ora);if(v)v.checked=true};
 const dice=(k,m)=>{const e=$('q-'+k).querySelector('.err');e.textContent=m;e.hidden=!m};
+const cellulare=v=>{const n=v.replace(/[\s.\-\/()]/g,'');if(/(\d)\1{6}/.test(n))return false;if(/^(\+|00)39/.test(n)||!/^(\+|00)/.test(n))return /^(\+39|0039)?3\d{8,9}$/.test(n);return /^(\+|00)[1-9]\d{7,14}$/.test(n)};
+const DOMINI={'gmial.com':'gmail.com','gmai.com':'gmail.com','gnail.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gamil.com':'gmail.com','hotmial.com':'hotmail.com','hotmail.con':'hotmail.com','hotmai.com':'hotmail.com','libero.ti':'libero.it','virgilio.ti':'virgilio.it','outlok.com':'outlook.com','yaho.com':'yahoo.com','icloud.con':'icloud.com'};
+const forse=v=>{const d=v.split('@')[1].toLowerCase();return DOMINI[d]||(/\.con$/.test(d)?d.replace(/con$/,'com'):'')};
 const controlla=q=>{const v=val(q);let m='';
  if(q.o&&(!v||!v.length))m=q.t=='x'?'Questo campo serve per continuare.':'Scegli una risposta per continuare.';
- else if(q.k=='telefono'&&v.replace(/\D/g,'').length<8)m='Controlla il numero: sembra troppo corto.';
- else if(q.k=='email'&&v&&!/^\S+@\S+\.\S+$/.test(v))m='Controlla l\'email: manca qualcosa.';
+ else if(q.k=='nome'&&!(/^[\p{L}\p{M}'’. -]+$/u.test(v)&&v.split(/\s+/).filter(x=>/\p{L}/u.test(x)).length>1&&v.replace(/[^\p{L}]/gu,'').length>3))m='Scrivi nome e cognome.';
+ else if(q.k=='telefono'&&!cellulare(v))m='Scrivi il numero di cellulare, per esempio 333 1234567. Se è straniero, col + davanti.';
+ else if(q.k=='email'&&v&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v))m='Controlla l\'email: manca qualcosa.';
+ else if(q.k=='email'&&v&&forse(v))m='Controlla l\'email: forse volevi scrivere '+forse(v)+'?';
  else if(q.k=='cv'&&v&&!/\.(pdf|docx?|jpe?g|png|heic|webp)$/i.test(v.name))m='Il file deve essere PDF, Word o foto.';
+ else if(q.k=='cv'&&v&&!v.size)m='Il file è vuoto. Scegline un altro o invia senza.';
  else if(q.k=='cv'&&v&&v.size>8388608)m='Il file supera 8 MB. Scegline uno più leggero o invia senza.';
  else if(q.k=='lingue'&&F.querySelector('[value="Altra lingua"]').checked&&!altre.length&&!$('scritta').value.trim())m='Scegli o scrivi quale lingua parli.';
  dice(q.k,m);return !m};
 /* ---------- passaggio tra le schermate ---------- */
+const salva=()=>{if(inviata)return;try{localStorage.setItem(SALVA,JSON.stringify({t:Date.now(),id:ID,q:qui,a:altre,l2:!$('lav1').hidden,s:[...F.querySelectorAll('input:checked')].map(e=>[e.name,e.value]),c:[...F.querySelectorAll('select[id],textarea[id],input[id]:not([type=file]):not([type=radio]):not([type=checkbox])')].filter(e=>e.value).map(e=>[e.id,e.value])}))}catch(x){}};
 let qui=0,occupato=false,tocco=-1e9;
 const ORA={Mattina:.04,Pomeriggio:.32,Sera:.97};
 const ora=()=>{if(qui==FINE)return 1;if(S[qui].q[0]&&S[qui].q[0].k=='fasce'&&fascia)return ORA[fascia];return .03+.9*qui/(FINE-1)};
 let fascia='';
 const luce=()=>B.classList.toggle('notte',ora()>.7);
-const pulsanti=()=>{const s=S[qui],soloR=s.q.length&&s.q.every(q=>q.t=='r');$('giu').hidden=qui==FINE;$('indietro').hidden=!qui;$('avanti').hidden=soloR&&!s.q.every(q=>val(q));const x=!qui?'Comincia':qui==FINE-1?'Invia la candidatura':'Avanti';if($('avanti').textContent!=x)$('avanti').textContent=x};
-const vai=(n,fuoco=true)=>{
+const pulsanti=()=>{mostra();const a=attive(S[qui]),soloR=a.length&&a.every(q=>q.t=='r');$('giu').hidden=qui==FINE;$('indietro').hidden=!qui;$('avanti').hidden=soloR&&!a.every(q=>val(q));const x=!qui?'Comincia':qui==FINE-1?'Invia la candidatura':'Avanti';if($('avanti').textContent!=x)$('avanti').textContent=x};
+const vai=(n,fuoco=true,storia=false)=>{
+ if(!storia&&n>qui&&n<FINE)history.pushState({p:n},'');
+ if(S[n].q.some(q=>q.k=='forte'))aggiornaForte();
+
  const a=$('s'+qui),b=$('s'+n),d=n>qui?1:-1,h0=F.offsetHeight,y=a.offsetTop;
  $('cielo').style.visibility=n&&n<FINE?'hidden':'';
  qui=n;fascia='';luce();a.classList.remove('entra');b.style.setProperty('--d',d);
@@ -228,16 +258,16 @@ const vai=(n,fuoco=true)=>{
  if(!FERMO&&a!=b)F.animate([{height:h0+'px'},{height:h1+'px'}],{duration:620,easing:'cubic-bezier(.6,0,.15,1)'}),$('giu').animate([{opacity:0,transform:'translateY(16px)'},{opacity:0,transform:'translateY(16px)',offset:.55},{opacity:1,transform:'none'}],{duration:800});
  if(scrollY>4)scrollTo({top:0,behavior:FERMO?'auto':'smooth'});
  if(fuoco)(n==FINE?$('titolo'):b.querySelector('h2')).focus({preventScroll:true});
- riprendi();
+ salva();riprendi();
 };
 const lancia=(da,i,dove,fatto)=>{const r=da.getBoundingClientRect();dove.forEach((m,n)=>scintille.push({x:r.left+r.width*(dove.length>1?.15+.7*n/(dove.length-1):.5),y:r.top+r.height/2,m,p:-n*.13,fatto:()=>{if(fatto&&!n)fatto();scoppio(m,dove.length>1?14:8);riprendi()}}));riprendi()};
 const accendi=da=>{const i=qui-1;if(i<0)return;const fatto=()=>{bulbi[i].classList.add('su');accese[i]=1;riprendi()};
  if(FERMO||!da)return fatto();const f=FIN.filter(o=>o.g==i).map(o=>({x:o.x,y:o.y-o.h/2})),b=LUCI[i],k=[...f,...[.1,.35,.6,.85].map(q=>b[Math.floor(q*b.length)])].slice(0,8);lancia(da,i,k,fatto);try{navigator.vibrate&&navigator.vibrate(9)}catch(e){}};
 const avanza=da=>{if(occupato)return;const n=qui+1;occupato=true;accendi(da);setTimeout(()=>{occupato=false;vai(n)},FERMO||!qui?0:620)};
 F.addEventListener('pointerdown',e=>{tocco=performance.now();const o=e.target.closest('.op');if(o){const r=o.getBoundingClientRect();o.style.setProperty('--x',e.clientX-r.left+'px');o.style.setProperty('--y',e.clientY-r.top+'px')}});
-const quante=()=>S[qui].q.reduce((n,q)=>{const v=val(q);return n+(q.t=='l'?[...$('q-locali').querySelectorAll('select,input')].filter(e=>e.value).length:Array.isArray(v)?v.length:v?1:0)},0);
+const quante=()=>attive(S[qui]).reduce((n,q)=>{const v=val(q);return n+(q.t=='l'?[...$('q-locali').querySelectorAll('select,input')].filter(e=>e.value).length:Array.isArray(v)?v.length:v?1:0)},0);
 const tocca=da=>{const i=qui-1,n=quante(),su=n>(anticipo[i]||0);anticipo[i]=n;if(su&&!FERMO&&!accese[i])lancia(da,i,[LUCI[i][Math.min(LUCI[i].length-1,n*5-3)]]);riprendi()};
-const mostraAltre=()=>{const t=$('tolte');t.textContent='';for(const x of altre){const b=document.createElement('button');b.type='button';b.textContent=x+' ×';b.setAttribute('aria-label','Togli '+x);b.onclick=()=>{altre=altre.filter(y=>y!=x);mostraAltre();tocca(t);$('altra').focus()};t.append(b)}};
+const mostraAltre=()=>{const t=$('tolte');t.textContent='';for(const x of altre){const b=document.createElement('button');b.type='button';b.textContent=x+' ×';b.setAttribute('aria-label','Togli '+x);b.onclick=()=>{altre=altre.filter(y=>y!=x);mostraAltre();tocca(t);$('altra').focus();salva()};t.append(b)}};
 $('piu').onclick=()=>{$('lav1').hidden=false;$('piu').hidden=true;$('l10').focus()};
 F.addEventListener('change',e=>{const m=e.target;
  if(m.id=='altra'){const v=m.value;m.value='';if(!v)return;if(v.startsWith('Non è')){$('scritta').hidden=false;$('scritta').focus()}else if(!altre.includes(v))altre.push(v);mostraAltre();dice('lingue','');return tocca(m)}
@@ -246,35 +276,41 @@ F.addEventListener('change',e=>{const m=e.target;
  if(m.value=='Altra lingua')$('altre').hidden=!m.checked;
  const q=TUTTE.find(q=>q.k==e.target.name);if(!q)return;const s=S[qui];
  if(q.max&&val(q).length>q.max){e.target.checked=false;dice(q.k,'Puoi sceglierne al massimo '+q.max+'.');return trema(q.k)}
- if(q.t=='f'){const ok=controlla(q),f=val(q);$('busta').classList.toggle('ok',!!f&&ok);$('nomecv').textContent=f?f.name:'Tocca per allegarlo: PDF, Word o foto, fino a 8 MB';if(ok)tocca($('busta'));return}
+ if(q.t=='f'){const ok=controlla(q),f=val(q);if(!ok)e.target.value='';busta(ok?f:null);if(ok)tocca($('busta'));return}
  dice(q.k,'');
  if(q.k=='fasce'){fascia=e.target.checked?e.target.value:val(q).at(-1)||'';luce()}
  if(q.k=='estate')ombra=[.55,1,0][['Solo in parte','Sì, tutta','No'].indexOf(e.target.value)];
- pulsanti();const auto=s.q.every(x=>x.t=='r'&&val(x))&&performance.now()-tocco<900;if(!auto)tocca(e.target.type=='checkbox'||e.target.type=='radio'?e.target.parentNode:e.target);riprendi();
- if(s.q.every(x=>x.t=='r'&&val(x))&&performance.now()-tocco<900)avanza(e.target.parentNode)});
-F.addEventListener('input',e=>{if(/^(text|tel|email|textarea)$/.test(e.target.type)&&$('q-'+e.target.name))dice(e.target.name,'')});
+ pulsanti();const auto=attive(s).every(x=>x.t=='r'&&val(x))&&performance.now()-tocco<900;if(!auto)tocca(e.target.type=='checkbox'||e.target.type=='radio'?e.target.parentNode:e.target);riprendi();
+ if(auto)avanza(e.target.parentNode)});
+F.addEventListener('input',e=>{if(/^(text|tel|email|textarea)$/.test(e.target.type)&&$('q-'+e.target.name))dice(e.target.name,'');salva()});
+F.addEventListener('change',()=>setTimeout(salva));
+const busta=f=>{$('busta').classList.toggle('ok',!!f);$('nomecv').textContent=f?f.name:'Tocca per allegarlo: PDF, Word o foto, fino a 8 MB';const t=$('tolgo');t.textContent='';if(f){const b=document.createElement('button');b.type='button';b.textContent='Togli il file ×';b.onclick=()=>{F.elements.cv.value='';busta(null);dice('cv','')};t.append(b)}};
 const trema=k=>{const e=$('q-'+k);e.classList.remove('scossa');void e.offsetWidth;e.classList.add('scossa')};
-$('indietro').onclick=()=>{if(!occupato)vai(qui-1)};
+$('indietro').onclick=()=>{if(!occupato)history.state&&history.state.p===qui?history.back():vai(qui-1)};
+addEventListener('popstate',e=>{if(inviata)return;const p=e.state?e.state.p:0;if(occupato)return history.pushState({p:qui},'');if(p!==qui&&p<FINE)vai(p,true,true)});
 const leggi=f=>new Promise((ok,ko)=>{const r=new FileReader;r.onload=()=>ok({nome:f.name,tipo:f.type||'application/octet-stream',dati:r.result.split(',')[1]||''});r.onerror=ko;r.readAsDataURL(f)});
 const errore=m=>{$('errinvio').textContent=m;$('errinvio').hidden=!m};
 F.addEventListener('submit',async e=>{e.preventDefault();if(occupato)return;
- const male=S[qui].q.filter(q=>!controlla(q));
+ const male=attive(S[qui]).filter(q=>!controlla(q));
  if(male.length){male.forEach(q=>trema(q.k));return $('q-'+male[0].k).scrollIntoView({block:'nearest'})}
  if(qui<FINE-1)return avanza($('avanti'));
  const A=$('avanti');errore('');occupato=true;A.disabled=$('indietro').disabled=true;A.classList.add('via');A.textContent='Invio in corso…';
- const libera=()=>{occupato=false;A.disabled=$('indietro').disabled=false;A.classList.remove('via')};
- const no=()=>{libera();pulsanti();errore('La candidatura non è partita. Riprova tra poco oppure scrivi a '+MAIL+'.')};
- const si=prova=>{libera();$('titolo').innerHTML='';for(const [i,p] of ('Grazie, '+val({k:'nome',t:'x'}).split(/\s+/)[0]).split(' ').entries()){const b=document.createElement('b');b.style.setProperty('--i',i*4);b.textContent=p;$('titolo').append(b,' ')}
+ let lento,fine;const libera=()=>{occupato=false;A.disabled=$('indietro').disabled=false;A.classList.remove('via');clearTimeout(lento);clearTimeout(fine);$('attesa').hidden=true};
+ const no=m=>{libera();pulsanti();errore(m&&typeof m=='string'?m:'La candidatura non è partita. Riprova tra poco oppure scrivi a '+MAIL+'.')};
+ const si=prova=>{libera();inviata=true;try{localStorage.removeItem(SALVA)}catch(x){}$('titolo').innerHTML='';for(const [i,p] of ('Grazie, '+val({k:'nome',t:'x'}).split(/\s+/)[0]).split(' ').entries()){const b=document.createElement('b');b.style.setProperty('--i',i*4);b.textContent=p;$('titolo').append(b,' ')}
   if(prova)$('s'+FINE).querySelector('h2').textContent='Fine dell\'anteprima',$('s'+FINE).querySelector('.n').textContent='Non è stato inviato nulla.';avanza(A)};
  try{
-  const d={id:ID,sito:F.elements.sito.value};for(const q of TUTTE)d[q.k]=val(q);
+  const d={id:ID,sito:F.elements.hp_k.value};for(const q of TUTTE)d[q.k]=q.se&&!q.se()?(q.t=='m'?[]:''):val(q);
   d.cv=d.cv?await leggi(d.cv):null;
   if(window.google&&google.script)return google.script.run.withSuccessHandler(r=>r==='ok'?si(false):no()).withFailureHandler(no).invia(d);
   if(!location.hostname.endsWith('.github.io'))return setTimeout(()=>si(true),900);
   // senza cookie: così funziona anche per chi ha più account Google sul telefono
-  const r=await fetch(ARRIVO,{method:'POST',credentials:'omit',body:JSON.stringify(d)});
+  const stop=new AbortController,max=d.cv?180000:45000;
+  lento=setTimeout(()=>{$('attesa').textContent='Sto ancora inviando: non chiudere la pagina.';$('attesa').hidden=false},12000);
+  fine=setTimeout(()=>stop.abort(),max);
+  const r=await fetch(ARRIVO,{method:'POST',credentials:'omit',body:JSON.stringify(d),signal:stop.signal});
   (await r.json()).esito==='ok'?si(false):no();
- }catch(x){no()}
+ }catch(x){no(x&&x.name=='AbortError'?'La linea è lenta e l\'invio non è finito. Tocca di nuovo «Invia la candidatura»: non si creano doppioni.':'')}
 });
 /* ---------- la scena: il Margherita dall'alba alla notte ---------- */
 const C=$('scena'),c=C.getContext('2d'),L=$('luci'),l=L.getContext('2d');
@@ -404,6 +440,19 @@ function riprendi(){if(!gira)gira=requestAnimationFrame(quadro)}
 costruisci();misura();addEventListener('resize',misura);addEventListener('scroll',riprendi,{passive:true});document.addEventListener('visibilitychange',riprendi);
 document.fonts&&document.fonts.load(SCRITTA,'M').then(()=>{costruisci();riprendi()}).catch(()=>{});
 $('s0').hidden=false;$('s0').classList.add('entra');pulsanti();
+{let m=null;try{m=JSON.parse(localStorage.getItem(SALVA))}catch(x){}
+ if(m&&Date.now()-m.t<72e5&&m.q>0&&m.q<FINE){
+  ID=m.id||ID;
+  const metti=([k,v])=>{const e=[...F.querySelectorAll('input[type=radio],input[type=checkbox]')].find(x=>x.name==k&&x.value==v);if(e)e.checked=true};
+  m.s.filter(x=>x[0]!='forte').forEach(metti);aggiornaForte();m.s.filter(x=>x[0]=='forte').forEach(metti);
+  for(const[k,v]of m.c){const e=$(k);if(e){e.value=v;if(e.closest('.lav'))e.classList.toggle('pieno',!!v)}}
+  if(m.l2){$('lav1').hidden=false;$('piu').hidden=true}
+  altre=m.a||[];$('altre').hidden=!F.querySelector('[value="Altra lingua"]').checked;if($('scritta').value)$('scritta').hidden=false;mostraAltre();
+  const estate=(F.querySelector('[name=estate]:checked')||{}).value;if(estate)ombra=[.55,1,0][['Solo in parte','Sì, tutta','No'].indexOf(estate)];
+  for(let i=0;i<m.q-1;i++){accese[i]=1;bulbi[i].classList.add('su')}
+  if(!history.state){history.replaceState({p:0},'');for(let i=1;i<=m.q;i++)history.pushState({p:i},'')}else history.replaceState({p:m.q},'');
+  vai(m.q,false,true);
+ }else{history.replaceState({p:0},'')}}
 }
 </script>
 </body>
