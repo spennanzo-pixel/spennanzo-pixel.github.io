@@ -47,7 +47,7 @@ legend,.et{display:block;padding:0;margin:0 0 7px;font-weight:700}
 .due{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7em,calc(50% - 4px))),1fr))}.tre{grid-template-columns:repeat(3,minmax(0,1fr))}.quattro{grid-template-columns:repeat(4,minmax(0,1fr))}
 .quattro .op>span{justify-content:center;padding:6px 2px}
 .op>span>span{overflow-wrap:break-word}
-@media(max-width:359px){.due .op>span{padding:6px 8px}.due .op svg{display:none}}
+@media(max-width:359px){.due .op>span{padding:6px 8px}.due .op svg{display:none}.saluto{font-size:16px}}
 #titolo,#titolo b{overflow-wrap:anywhere;max-width:100%}
 .attesa{margin:10px 0 0;text-align:center}
 .op{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -168,7 +168,7 @@ const I={
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k].split('|').map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg>`;
 // t: r = una scelta, m = più scelte, x = testo, a = testo lungo, f = file. o = obbligatoria. c = inquadratura x,y,larghezza,altezza
 const S=[
- {h:'Entra nella nostra squadra',n:'Bastano tre minuti. Non offriamo alloggio.<span class="paga">Barista e cameriere/a: CCNL Pubblici Esercizi, da 1.580,09 a 1.692,69 € lordi al mese a tempo pieno, per 14 mensilità. Altri ruoli: paga indicativa simile, che sale o scende con il livello.</span>',q:[],c:0},
+ {h:'Entra nella nostra squadra',n:'Bastano tre minuti. Non offriamo alloggio.<span class="paga">Barista e cameriere/a: CCNL Pubblici Esercizi, da 1.580,09 a 1.692,69 € lordi al mese a tempo pieno, per 14 mensilità.</span>',q:[],c:0},
  {h:'Che lavoro vuoi fare?',n:'Anche più di uno',c:[0,-75,480,215],q:[{k:'ruoli',t:'m',o:1,g:'due',v:['Barista','Barman','Cameriere/a di sala','Commis di sala','Hostess/Steward','Direttore/Direttrice di sala','Cuoco/a','Aiuto cuoco','Pizzaiolo/a','Cassa','Lavapiatti','Pulizie','Eventi e gruppi'],i:['barista','cocktail','vassoio','posate','agenda','papillon','toque','padella','pizza','cassa','bolle','scopa','calici']}]},
  {h:'Quanta esperienza hai?',n:'Nel lavoro che hai scelto',c:[60,-100,520,240],q:[{k:'forte',t:'r',o:1,l:'In quale lavoro hai più esperienza?',g:'due',v:[],se:()=>F.querySelectorAll('[name=ruoli]:checked').length>1},{k:'esperienza',t:'r',o:1,v:['Nessuna','Meno di 1 anno','Da 1 a 3 anni','Più di 3 anni'],tazze:1}]},
  {h:'Hai un diploma alberghiero?',n:'O una qualifica del settore',c:[-190,-100,440,210],q:[{k:'diploma',t:'r',o:1,g:'tre',v:['Sì','No','Lo sto prendendo'],alta:1}]},
@@ -364,7 +364,7 @@ const anticipo=[],accese=Array(FINE-1).fill(0),lum=Array(FINE-1).fill(0),scintil
 let W=0,H=0,D=1,cam=null,da=null,verso=-1,pc=1,t=0,ombra=0,ombrelli=0,prima=0,quando=0,botti=0,gira=0;
 const misura=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const e of[C,L]){e.width=W*D;e.height=H*D}riprendi()};
 const area=()=>{const r=F.getBoundingClientRect();return W>=900?{x:0,y:0,w:Math.max(300,r.left),h:H}:{x:0,y:0,w:W,h:Math.max(110,Math.min(H,r.top))}};
-const meta=a=>{const v=qui&&qui<FINE?[0,-235,740,270]:0;if(!v){const testa=!qui||qui==FINE?860:640,s=Math.min(a.w/1010,a.h/testa),vh=a.h/s;return{x:0,y:80-vh*.5+(testa>700?vh*.1:0),s}}return{x:v[0],y:v[1],s:Math.min(a.w/v[2],a.h/v[3]*1.150)}};
+const meta=a=>{if(qui&&qui<FINE){if(W>=900)return{x:0,y:-235,s:Math.min(a.w/740,a.h/270*1.150)};const s=Math.min(a.w/960,a.h/300),vh=a.h/s;return{x:0,y:Math.min(vh*.5-515,40-vh*.5),s}}const tb=$('titolo').getBoundingClientRect().bottom+8,s=Math.min(a.w/1010,a.h/(qui&&qui!=FINE?640:860),Math.max(60,a.h-tb-6)/510),vh=a.h/s;return{x:0,y:Math.min(80-vh*.4,-505-(tb-a.h*.5)/s),s}};
 const sx=(a,x,k=1)=>a.x+a.w/2+(x-cam.x*k)*cam.s,sy=(a,y)=>a.y+a.h/2+(y-cam.y)*cam.s;
 const palma=(x,h,f,T)=>{const o=Math.sin(T*.9+f)*7;c.strokeStyle=c.p;c.lineCap='round';c.lineWidth=8;c.beginPath();c.moveTo(x,14);c.quadraticCurveTo(x+14,-h*.5,x+o,-h);c.stroke();for(let i=0;i<10;i++){const g=Math.PI*(.94+i*.124),X=Math.cos(g),Y=Math.sin(g),e=Math.sin(T*1.700+f+i)*4;c.lineWidth=6;c.beginPath();c.moveTo(x+o,-h);c.quadraticCurveTo(x+o+X*56,-h+Y*52-26+e,x+o+X*96,-h+Y*46+30+e*2);c.stroke()}};
 const scoppio=(m,k)=>{const p=punto(area(),m);for(let n=0;n<k;n++){const g=Math.random()*6.300,v=40+Math.random()*150;polvere.push({x:p.x,y:p.y,vx:Math.cos(g)*v,vy:Math.sin(g)*v-40,v:.5+Math.random()*.5,e:1})}};
@@ -382,7 +382,7 @@ function quadro(ms){
  c.setTransform(D,0,0,D,0,0);const suolo=sy(a,0),g=c.createLinearGradient(0,Math.min(0,suolo-700*cam.s),0,suolo);g.addColorStop(0,alto);g.addColorStop(.55,medio);g.addColorStop(1,basso);c.fillStyle=g;c.fillRect(0,0,W,H);
  if(buio>.05){c.fillStyle='#fff3d0';for(let i=0;i<80;i++){const X=Math.abs(Math.sin(i*127.1+3)*43758.5)%1*W,Y=Math.abs(Math.sin(i*311.7+9)*24634.6)%1*Math.max(60,suolo*.85);c.globalAlpha=buio*(.35+.5*Math.sin(T*1.400+i*2)**2);c.fillRect(X,Y,i%5?1.400:2.300,i%5?1.400:2.300)}c.globalAlpha=1}
  const mondo=(k,fn)=>{c.save();c.translate(sx(a,0,k),sy(a,0));c.scale(cam.s,cam.s);fn();c.restore()};
- const giu=sat(t,0,.7),SX=-425,SY=-590+giu*giu*420;
+ const giu=sat(t,0,.7),SX=a.w<360?-600:qui==FINE&&a.w<500?-485:-425,SY=Math.max(cam.y-a.h*.5/cam.s+55,Math.min(-590,cam.y-330))+(qui==FINE?0:giu*giu*420);
  mondo(.6,()=>{if(t<.74){c.globalAlpha=1-sat(t,.68,.74);const r=34+giu*16;c.drawImage(alone,SX-r*6,SY-r*6,r*12,r*12);c.fillStyle=mix('#fff2c4','#ffb04a',giu);c.beginPath();c.arc(SX,SY,r,0,7);c.fill();c.globalAlpha=1}});
  mondo(.15,()=>{if(buio>0){c.globalAlpha=buio;const X=170,Y=-250-buio*340;c.drawImage(alone,X-110,Y-110,220,220);c.fillStyle='#fff3d6';c.beginPath();c.arc(X,Y,27,0,7);c.fill();c.fillStyle='#e6cf9c';for(const[p,q,r]of[[-9,-6,6],[7,5,8],[10,-11,3.5],[-6,12,4]]){c.beginPath();c.arc(X+p,Y+q,r,0,7);c.fill()}c.globalAlpha=1}});
  mondo(.6,()=>{const O=-252,R=-150,m=c.createLinearGradient(0,O,0,R);m.addColorStop(0,mix(mix('#7fc4c4',basso,.3+.25*sat(t,.35,.65)),'#0c313f',buio*.85));m.addColorStop(1,mix('#1f8a8c','#082630',buio*.85));c.fillStyle=m;c.fillRect(-2600,O,5200,120);
