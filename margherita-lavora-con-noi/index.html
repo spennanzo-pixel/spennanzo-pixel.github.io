@@ -99,6 +99,7 @@ button:disabled{cursor:default;opacity:.75}
 details{margin-top:14px;font-size:17px}
 details p{margin:6px 0 0;font-weight:500}
 summary{cursor:pointer;min-height:30px;font-weight:700}
+.paghe{margin-top:8px}.paghe dl{margin:2px 0 0;line-height:1.2}.paghe dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 10px;padding:5px 0;border-top:1px solid rgba(160,130,60,.3)}@media(max-width:359px){.paghe dl div{grid-template-columns:minmax(0,1fr)}}.paghe dt{font-weight:500}.paghe dd{margin:0;font-weight:700;white-space:nowrap}
 .trappola{position:absolute;left:-9999px}
 [hidden]{display:none!important}
 @keyframes sale{from{opacity:0;transform:translateY(1.1em) rotate(5deg)}}
@@ -168,7 +169,7 @@ const I={
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k].split('|').map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg>`;
 // t: r = una scelta, m = più scelte, x = testo, a = testo lungo, f = file. o = obbligatoria. c = inquadratura x,y,larghezza,altezza
 const S=[
- {h:'Entra nella nostra squadra',n:'Bastano tre minuti.<span class="paga">Barista e cameriere/a: da 1.580,09 a 1.692,69 € lordi al mese a tempo pieno, per 14 mensilità (CCNL Pubblici Esercizi). Non è previsto l\'alloggio.</span>',q:[],c:0},
+ {h:'Entra nella nostra squadra',n:'Bastano tre minuti.<span class="paga">Da 1.390,20 a 1.916,32 € lordi al mese a tempo pieno, secondo il ruolo, per 14 mensilità (CCNL Pubblici Esercizi). Non è previsto l\'alloggio.</span>',x:'<details class="paghe"><summary>Vedi la paga di ogni ruolo</summary><dl><div><dt>Direttore/Direttrice di sala</dt><dd>1.800,74 – 1.916,32 €</dd></div><div><dt>Cuoco/a, Barman</dt><dd>1.692,69 – 1.800,74 €</dd></div><div><dt>Barista, Cameriere/a di sala, Pizzaiolo/a, Cassa</dt><dd>1.580,09 – 1.692,69 €</dd></div><div><dt>Eventi e gruppi</dt><dd>1.580,09 – 1.800,74 €</dd></div><div><dt>Commis di sala, Aiuto cuoco, Hostess/Steward</dt><dd>1.491,58 – 1.580,09 €</dd></div><div><dt>Lavapiatti, Pulizie</dt><dd>1.390,20 – 1.491,58 €</dd></div></dl></details>',q:[],c:0},
  {h:'Che lavoro vuoi fare?',n:'Puoi sceglierne più di uno',c:[0,-75,480,215],q:[{k:'ruoli',t:'m',o:1,g:'due',v:['Barista','Barman','Cameriere/a di sala','Commis di sala','Hostess/Steward','Direttore/Direttrice di sala','Cuoco/a','Aiuto cuoco','Pizzaiolo/a','Cassa','Lavapiatti','Pulizie','Eventi e gruppi'],i:['barista','cocktail','vassoio','posate','agenda','papillon','toque','padella','pizza','cassa','bolle','scopa','calici']}]},
  {h:'Quanta esperienza hai?',n:'Nel lavoro che hai scelto',c:[60,-100,520,240],q:[{k:'forte',t:'r',o:1,l:'In quale lavoro hai più esperienza?',g:'due',v:[],se:()=>F.querySelectorAll('[name=ruoli]:checked').length>1},{k:'esperienza',t:'r',o:1,v:['Nessuna','Meno di 1 anno','Da 1 a 3 anni','Più di 3 anni'],tazze:1}]},
  {h:'Hai un diploma alberghiero?',n:'O una qualifica del settore',c:[-190,-100,440,210],q:[{k:'diploma',t:'r',o:1,g:'tre',v:['Sì','No','Lo sto prendendo'],alta:1}]},
@@ -206,7 +207,7 @@ const domanda=q=>{
  return `<fieldset id="q-${q.k}"><label class="et" for="${q.k}">${q.l}</label>${q.t=='a'?`<textarea ${a} maxlength="600"></textarea>`:`<input ${a} type="${q.tipo||'text'}" autocomplete="${q.ac}" maxlength="120">`}${e}</fieldset>`;
 };
 $('titolo').innerHTML=parole('Lavora con noi');
-$('pagine').innerHTML=S.map((s,i)=>`<section class="s" id="s${i}" hidden><h2 tabindex="-1">${parole(s.h)}</h2>${s.n?`<p class="n">${s.n}</p>`:''}${s.q.map(domanda).join('')}${s.p?`<details><summary>Come usiamo i tuoi dati</summary><p>${s.p}</p></details>`:''}</section>`).join('');
+$('pagine').innerHTML=S.map((s,i)=>`<section class="s" id="s${i}" hidden><h2 tabindex="-1">${parole(s.h)}</h2>${s.n?`<p class="n">${s.n}</p>`:''}${s.x||''}${s.q.map(domanda).join('')}${s.p?`<details><summary>Come usiamo i tuoi dati</summary><p>${s.p}</p></details>`:''}</section>`).join('');
 {let g='',d='M0 1';const N=FINE-1;for(let i=0;i<N;i++){const x=(i+.5)*600/N,y=1+17*(1-((x-300)/300)**2);d+=` L${x} ${y}`;g+=`<g style="--i:${i}"><path d="M${x} ${y}v7"/><circle cx="${x}" cy="${y+12}" r="5"/></g>`}$('filo').innerHTML=`<path d="${d} L600 1"/>`+g}
 const bulbi=[...$('filo').querySelectorAll('g')];
 /* ---------- risposte ---------- */
