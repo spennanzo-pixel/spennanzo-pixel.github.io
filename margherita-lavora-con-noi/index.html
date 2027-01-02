@@ -47,7 +47,7 @@ legend,.et{display:block;padding:0;margin:0 0 7px;font-weight:700}
 .due{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7em,calc(50% - 4px))),1fr))}.tre{grid-template-columns:repeat(3,minmax(0,1fr))}.quattro{grid-template-columns:repeat(4,minmax(0,1fr))}
 .quattro .op>span{justify-content:center;padding:6px 2px}
 .op>span>span{overflow-wrap:break-word}
-@media(max-width:359px){.due .op>span{padding:6px 8px}.due .op svg{display:none}.saluto{font-size:16px}}
+@media(max-width:359px){.due .op>span{padding:6px 8px}.due .op svg{display:none}.saluto{font-size:16px}select.campo{font-size:16px;padding-left:7px;padding-right:19px;background-position:right 12px center,right 5px center}#avanti{padding:0 8px;font-size:19px}}
 #titolo,#titolo b{overflow-wrap:anywhere;max-width:100%}
 .attesa{margin:10px 0 0;text-align:center}
 .op{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -168,21 +168,21 @@ const I={
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k].split('|').map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg>`;
 // t: r = una scelta, m = più scelte, x = testo, a = testo lungo, f = file. o = obbligatoria. c = inquadratura x,y,larghezza,altezza
 const S=[
- {h:'Entra nella nostra squadra',n:'Bastano tre minuti. Non offriamo alloggio.<span class="paga">Barista e cameriere/a: CCNL Pubblici Esercizi, da 1.580,09 a 1.692,69 € lordi al mese a tempo pieno, per 14 mensilità.</span>',q:[],c:0},
- {h:'Che lavoro vuoi fare?',n:'Anche più di uno',c:[0,-75,480,215],q:[{k:'ruoli',t:'m',o:1,g:'due',v:['Barista','Barman','Cameriere/a di sala','Commis di sala','Hostess/Steward','Direttore/Direttrice di sala','Cuoco/a','Aiuto cuoco','Pizzaiolo/a','Cassa','Lavapiatti','Pulizie','Eventi e gruppi'],i:['barista','cocktail','vassoio','posate','agenda','papillon','toque','padella','pizza','cassa','bolle','scopa','calici']}]},
+ {h:'Entra nella nostra squadra',n:'Bastano tre minuti.<span class="paga">Barista e cameriere/a: da 1.580,09 a 1.692,69 € lordi al mese a tempo pieno, per 14 mensilità (CCNL Pubblici Esercizi). Non è previsto l\'alloggio.</span>',q:[],c:0},
+ {h:'Che lavoro vuoi fare?',n:'Puoi sceglierne più di uno',c:[0,-75,480,215],q:[{k:'ruoli',t:'m',o:1,g:'due',v:['Barista','Barman','Cameriere/a di sala','Commis di sala','Hostess/Steward','Direttore/Direttrice di sala','Cuoco/a','Aiuto cuoco','Pizzaiolo/a','Cassa','Lavapiatti','Pulizie','Eventi e gruppi'],i:['barista','cocktail','vassoio','posate','agenda','papillon','toque','padella','pizza','cassa','bolle','scopa','calici']}]},
  {h:'Quanta esperienza hai?',n:'Nel lavoro che hai scelto',c:[60,-100,520,240],q:[{k:'forte',t:'r',o:1,l:'In quale lavoro hai più esperienza?',g:'due',v:[],se:()=>F.querySelectorAll('[name=ruoli]:checked').length>1},{k:'esperienza',t:'r',o:1,v:['Nessuna','Meno di 1 anno','Da 1 a 3 anni','Più di 3 anni'],tazze:1}]},
  {h:'Hai un diploma alberghiero?',n:'O una qualifica del settore',c:[-190,-100,440,210],q:[{k:'diploma',t:'r',o:1,g:'tre',v:['Sì','No','Lo sto prendendo'],alta:1}]},
  {h:'Dove hai lavorato?',n:'Scegli dai menù. Se è il tuo primo lavoro, vai avanti.',c:[-370,-110,430,230],q:[{k:'locali',t:'l'}]},
- {h:'In quali giorni sei disponibile al lavoro?',c:[200,-120,460,240],q:[{k:'giorni',t:'r',o:1,v:['Tutta la settimana','Solo sabato e domenica','Solo alcuni giorni']},{k:'quali',t:'m',o:1,l:'Quali giorni?',g:'quattro',v:['Lun','Mar','Mer','Gio','Ven','Sab','Dom'],se:()=>!!F.querySelector('[name=giorni][value="Solo alcuni giorni"]:checked')}]},
- {h:'In quali orari ci sei?',n:'Tocca tutti gli orari possibili',c:0,q:[{k:'fasce',t:'m',o:1,g:'tre',v:['Mattina','Pomeriggio','Sera'],i:['alba','sole','luna'],alta:1}]},
- {h:'Festivi ed estate',c:[430,-35,560,280],q:[{k:'festivi',t:'r',o:1,l:'Lavori nei festivi?',g:'tre',v:['Sì','Solo alcuni','No']},{k:'estate',t:'r',o:1,l:'Ci sei per la stagione estiva?',g:'tre',v:['Sì, tutta','Solo in parte','No']}]},
+ {h:'In quali giorni sei disponibile?',c:[200,-120,460,240],q:[{k:'giorni',t:'r',o:1,v:['Tutta la settimana','Solo sabato e domenica','Solo alcuni giorni']},{k:'quali',t:'m',o:1,l:'Quali giorni?',g:'quattro',v:['Lun','Mar','Mer','Gio','Ven','Sab','Dom'],se:()=>!!F.querySelector('[name=giorni][value="Solo alcuni giorni"]:checked')}]},
+ {h:'In quali fasce orarie sei disponibile?',n:'Puoi sceglierne più di una',c:0,q:[{k:'fasce',t:'m',o:1,g:'tre',v:['Mattina','Pomeriggio','Sera'],i:['alba','sole','luna'],alta:1}]},
+ {h:'Festivi ed estate',c:[430,-35,560,280],q:[{k:'festivi',t:'r',o:1,l:'Sei disponibile nei giorni festivi?',g:'tre',v:['Sì','Solo alcuni','No']},{k:'estate',t:'r',o:1,l:'Sei disponibile per la stagione estiva?',g:'tre',v:['Sì, tutta','Solo in parte','No']}]},
  {h:'Quando puoi iniziare?',c:[290,-215,360,230],q:[{k:'inizio',t:'r',o:1,g:'due',v:['Subito','Entro 2 settimane','Entro un mese','Più avanti']}]},
- {h:'Dove abiti?',c:[0,-190,520,240],q:[{k:'comune',t:'x',o:1,l:'Comune',ac:'address-level2'},{k:'tempo',t:'r',o:1,l:'In quanto arrivi a Viareggio, anche a fine turno di sera?',g:'due',v:['Meno di 20 minuti','Da 20 a 40 minuti','Più di 40 minuti','Dovrei trovare casa in zona']}]},
+ {h:'Dove abiti?',c:[0,-190,520,240],q:[{k:'comune',t:'x',o:1,l:'Comune',ac:'address-level2'},{k:'tempo',t:'r',o:1,l:'Quanto impieghi per arrivare a Viareggio, anche la sera a fine turno?',g:'due',v:['Meno di 20 minuti','Da 20 a 40 minuti','Più di 40 minuti','Dovrei trovare casa in zona']}]},
  {h:'Come parli italiano?',c:[-290,-215,360,230],q:[{k:'italiano',t:'r',o:1,v:['Molto bene','Bene, servo un cliente senza aiuto','Così così','Poco']}]},
- {h:'Quali altre lingue parli?',n:'Se nessuna, vai avanti.',c:[0,-265,420,200],q:[{k:'lingue',t:'m',g:'due',v:['Inglese','Tedesco','Francese','Spagnolo','Russo','Altra lingua'],s:['Hello','Guten Tag','Bonjour','Buenos días','Здравствуйте','Olá, Salut…'],alta:1}]},
+ {h:'Quali altre lingue parli?',n:'Se nessuna, vai avanti.',c:[0,-265,420,200],q:[{k:'lingue',t:'m',g:'due',v:['Inglese','Tedesco','Francese','Spagnolo','Russo','Altra lingua']}]},
  {h:'Il tuo punto di forza?',n:'Scegline al massimo due',c:[-290,-390,330,250],q:[{k:'forza',t:'m',o:1,max:2,g:'due',v:['Velocità','Sorriso con i clienti','Precisione','Saper vendere','Gioco di squadra','Calma sotto pressione'],i:['fulmine','sorriso','mira','cartellino','squadra','onda']}]},
  {h:'Come ti contattiamo?',c:[290,-400,330,250],q:[{k:'nome',t:'x',o:1,l:'Nome e cognome',ac:'name'},{k:'telefono',t:'x',o:1,l:'Cellulare',ac:'tel',tipo:'tel'},{k:'email',t:'x',l:'Email (facoltativa)',ac:'email',tipo:'email'},{k:'maggiorenne',t:'r',o:1,l:'Hai almeno 18 anni?',g:'due',v:['Sì','No']}]},
- {h:'Hai un curriculum?',n:'Se non ce l\'hai, invia lo stesso.',c:0,q:[{k:'cv',t:'f'}],
+ {h:'Hai un curriculum?',n:'Se non ce l\'hai, puoi inviare comunque la candidatura.',c:0,q:[{k:'cv',t:'f'}],
   p:'I dati li usa Zuma s.r.l. (Gran Caffè Margherita, Viareggio), titolare del trattamento, solo per valutare la candidatura e contattarti. Li vede chi si occupa della selezione, passano dai servizi Google (foglio, archivio e posta) e vengono riassunti con un assistente AI; la scelta la fa sempre una persona. La pagina è ospitata da GitHub. Li conserviamo al massimo 12 mesi. Finché non invii, le risposte restano per due ore solo sul tuo telefono, per non perderle se la pagina si ricarica. Non scrivere dati sulla salute o altre informazioni delicate. Per leggerli, correggerli o farli cancellare scrivi a '+MAIL+'. Puoi anche rivolgerti al Garante per la protezione dei dati personali.'},
  {h:'La tua candidatura è arrivata',n:'Le leggiamo tutte e contattiamo noi i profili adatti ai ruoli aperti.',q:[],c:0}
 ];
@@ -290,7 +290,7 @@ F.addEventListener('submit',async e=>{e.preventDefault();if(occupato)return;
  const A=$('avanti');errore('');occupato=true;A.disabled=$('indietro').disabled=true;A.classList.add('via');A.textContent='Invio in corso…';
  let lento,fine;const libera=()=>{occupato=false;A.disabled=$('indietro').disabled=false;A.classList.remove('via');clearTimeout(lento);clearTimeout(fine);$('attesa').hidden=true};
  const no=m=>{libera();pulsanti();errore(m&&typeof m=='string'?m:'La candidatura non è partita. Riprova tra poco oppure scrivi a '+MAIL+'.')};
- const si=prova=>{libera();inviata=true;try{localStorage.removeItem(SALVA)}catch(x){}$('titolo').innerHTML='';for(const [i,p] of ('Grazie, '+val({k:'nome',t:'x'}).split(/\s+/)[0]).split(' ').entries()){const b=document.createElement('b');b.style.setProperty('--i',i*4);b.textContent=p;$('titolo').append(b,' ')}
+ const si=prova=>{libera();inviata=true;try{localStorage.removeItem(SALVA)}catch(x){}$('titolo').innerHTML='';let nm=val({k:'nome',t:'x'}).split(/\s+/)[0];if(nm==nm.toLocaleLowerCase('it')||nm==nm.toLocaleUpperCase('it'))nm=nm.toLocaleLowerCase('it').replace(/(^|['’-])\p{L}/gu,x=>x.toLocaleUpperCase('it'));for(const [i,p] of ('Grazie, '+nm).split(' ').entries()){const b=document.createElement('b');b.style.setProperty('--i',i*4);b.textContent=p;$('titolo').append(b,' ')}
   if(prova)$('s'+FINE).querySelector('h2').textContent='Fine dell\'anteprima',$('s'+FINE).querySelector('.n').textContent='Non è stato inviato nulla.';avanza(A)};
  try{
   const d={id:ID,sito:F.elements.hp_k.value};for(const q of TUTTE)d[q.k]=q.se&&!q.se()?(q.t=='m'?[]:''):val(q);
